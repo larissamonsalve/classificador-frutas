@@ -1,41 +1,43 @@
-# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
-
-# dependencies
+# Dependências
 node_modules/
 
-# Expo
+# Cache e arquivos locais do Expo
 .expo/
 dist/
 web-build/
 expo-env.d.ts
 
-# Native
-.kotlin/
-*.orig.*
+# Pastas nativas geradas temporariamente pelo prebuild local
+/android
+/ios
+
+# Chaves, certificados e builds locais
 *.jks
 *.p8
 *.p12
 *.key
+*.keystore
 *.mobileprovision
+*.orig.*
+*.apk
+*.aab
 
-# Metro
+# Logs e cache do Metro Bundler / NPM / Yarn
 .metro-health-check*
-
-# debug
 npm-debug.*
 yarn-debug.*
 yarn-error.*
 
-# macOS
-.DS_Store
-*.pem
-
-# local env files
+# Variáveis de ambiente locais
+.env
 .env*.local
 
-# typescript
-*.tsbuildinfo
+# Arquivos de sistema operacional, editores e assistentes locais
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.claude/
 
-# generated native folders
-/ios
-/android
+# Garante que o modelo TFLite nunca seja ignorado por engano
+!assets/*.tflite

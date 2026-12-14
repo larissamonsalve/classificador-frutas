@@ -1,24 +1,42 @@
 {
   "expo": {
-    "name": "FrutasIA",
-    "slug": "FrutasIA",
+    "name": "Classificador de Frutas",
+    "slug": "frutas-ia",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
-    "ios": {
-      "supportsTablet": true
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
     },
     "android": {
+      "package": "com.disciplinaia.frutas",
+      "permissions": [
+        "CAMERA",
+        "READ_MEDIA_IMAGES"
+      ],
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
+        "foregroundImage": "./assets/icon.png",
+        "backgroundColor": "#ffffff"
       }
     },
-    "web": {
-      "favicon": "./assets/favicon.png"
+    "plugins": [
+      "react-native-fast-tflite",
+      "./withTfliteAsset",
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Permitir acesso à câmera para identificar as frutas.",
+          "photosPermission": "Permitir acesso à galeria para escolher fotos de frutas."
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "01c820c4-ff3d-4ddf-ad94-3bcd83a395e5"
+      }
     }
   }
 }
