@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
+import { Feather } from '@expo/vector-icons';
 import { FRUITS_DATA } from '../constants/fruitsData';
 import { componentStyles } from '../styles/components.styles';
 import { PALETTE } from '../constants/theme';
@@ -19,14 +20,18 @@ export function CatalogTab() {
           9 Frutas Disponíveis
         </Text>
         <Text style={componentStyles.guideBannerSubtitle}>
-          Toque em qualquer fruta abaixo para ver calorias, nutrientes e dicas
-          de escolha.
+          Toque em qualquer item abaixo para consultar calorias, nutrientes e
+          dicas de escolha.
         </Text>
       </View>
 
       {FRUITS_DATA.map((fruta, idx) => {
         const chave = fruta.index ?? idx;
         const expandida = abertaId === chave;
+        const cor = fruta.cor || PALETTE.pink;
+        const sigla =
+          fruta.sigla || (fruta.nome || 'FR').slice(0, 2).toUpperCase();
+        const textoClaro = cor === PALETTE.teal;
 
         return (
           <TouchableOpacity
@@ -38,12 +43,17 @@ export function CatalogTab() {
             <View style={componentStyles.catalogTopRow}>
               <View
                 style={[
-                  componentStyles.catalogEmojiBox,
-                  { backgroundColor: fruta.cor || PALETTE.pink },
+                  componentStyles.catalogMonogramBox,
+                  { backgroundColor: cor },
                 ]}
               >
-                <Text style={componentStyles.catalogEmoji}>
-                  {fruta.emoji || '🍎'}
+                <Text
+                  style={[
+                    componentStyles.catalogMonogramText,
+                    textoClaro && componentStyles.fruitMonogramLight,
+                  ]}
+                >
+                  {sigla}
                 </Text>
               </View>
 
@@ -56,15 +66,29 @@ export function CatalogTab() {
                 </Text>
               </View>
 
-              <View style={componentStyles.catalogCalorieTag}>
-                <Text style={componentStyles.catalogCalorieText}>
-                  {fruta.calorias || ''}
-                </Text>
+              <View style={componentStyles.catalogRightWrap}>
+                <View style={componentStyles.catalogCalorieTag}>
+                  <Text style={componentStyles.catalogCalorieText}>
+                    {fruta.calorias || ''}
+                  </Text>
+                </View>
+                <Feather
+                  name={expandida ? 'chevron-up' : 'chevron-down'}
+                  size={16}
+                  color={PALETTE.inkSoft}
+                />
               </View>
             </View>
 
             {expandida && (
               <View style={componentStyles.catalogExpanded}>
+                {fruta.categoria ? (
+                  <View style={componentStyles.catalogCategoryTag}>
+                    <Text style={componentStyles.catalogCategoryText}>
+                      {fruta.categoria}
+                    </Text>
+                  </View>
+                ) : null}
                 <Text style={componentStyles.catalogNutrientText}>
                   Nutrientes: {fruta.nutrientes || '-'}
                 </Text>

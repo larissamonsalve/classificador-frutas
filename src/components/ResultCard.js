@@ -8,6 +8,7 @@ import {
   ScrollView,
   Pressable,
 } from 'react-native';
+import { Feather } from '@expo/vector-icons';
 import { componentStyles } from '../styles/components.styles';
 import { PALETTE } from '../constants/theme';
 
@@ -32,9 +33,15 @@ function ProbabilityBar({ item, destacar }) {
   return (
     <View style={componentStyles.probRow}>
       <View style={componentStyles.probLabelRow}>
-        <Text style={componentStyles.probFruitLabel}>
-          {item?.emoji} {item?.nome}
-        </Text>
+        <View style={componentStyles.probNameWrap}>
+          <View
+            style={[
+              componentStyles.probColorDot,
+              { backgroundColor: item?.cor || PALETTE.teal },
+            ]}
+          />
+          <Text style={componentStyles.probFruitLabel}>{item?.nome}</Text>
+        </View>
         <Text style={componentStyles.probPctLabel}>{pct.toFixed(1)}%</Text>
       </View>
       <View style={componentStyles.probTrack}>
@@ -56,13 +63,13 @@ function ProbabilityBar({ item, destacar }) {
 
 export function ResultCard({ resultado, visible, onClose }) {
   const [mostrarTodas, setMostrarTodas] = useState(false);
-  const scaleAnim = useRef(new Animated.Value(0.9)).current;
+  const scaleAnim = useRef(new Animated.Value(0.92)).current;
   const opacityAnim = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
     if (!visible || !resultado) return;
     setMostrarTodas(false);
-    scaleAnim.setValue(0.9);
+    scaleAnim.setValue(0.92);
     opacityAnim.setValue(0);
 
     Animated.parallel([
@@ -83,6 +90,11 @@ export function ResultCard({ resultado, visible, onClose }) {
   if (!resultado) return null;
 
   const vencedora = resultado.vencedora || {};
+  const sigla =
+    vencedora.sigla || (vencedora.nome || 'FR').slice(0, 2).toUpperCase();
+  const corVencedora = vencedora.cor || PALETTE.coral;
+  const textoClaroNoAvatar = corVencedora === PALETTE.teal;
+
   const top3 = Array.isArray(resultado.top3) ? resultado.top3 : [];
   const todas = Array.isArray(resultado.todas) ? resultado.todas : top3;
   const listaExibida = mostrarTodas ? todas : top3;
@@ -125,7 +137,7 @@ export function ResultCard({ resultado, visible, onClose }) {
           <View
             style={[
               componentStyles.resultTopBanner,
-              { backgroundColor: vencedora.cor || PALETTE.coral },
+              { backgroundColor: corVencedora },
             ]}
           />
 
@@ -138,19 +150,30 @@ export function ResultCard({ resultado, visible, onClose }) {
                 Fruta Identificada
               </Text>
               <Pressable onPress={onClose} style={componentStyles.closeChip}>
-                <Text style={componentStyles.closeChipText}>✕ Fechar</Text>
+                <Feather
+                  name="x"
+                  size={13}
+                  color={PALETTE.ink}
+                  style={componentStyles.closeChipIcon}
+                />
+                <Text style={componentStyles.closeChipText}>Fechar</Text>
               </Pressable>
             </View>
 
             <View style={componentStyles.resultHeaderRow}>
               <View
                 style={[
-                  componentStyles.fruitAvatar,
-                  { backgroundColor: vencedora.cor || PALETTE.coral },
+                  componentStyles.fruitMonogramBox,
+                  { backgroundColor: corVencedora },
                 ]}
               >
-                <Text style={componentStyles.fruitAvatarEmoji}>
-                  {vencedora.emoji || '🍎'}
+                <Text
+                  style={[
+                    componentStyles.fruitMonogramText,
+                    textoClaroNoAvatar && componentStyles.fruitMonogramLight,
+                  ]}
+                >
+                  {sigla}
                 </Text>
               </View>
 
@@ -172,7 +195,7 @@ export function ResultCard({ resultado, visible, onClose }) {
                 ]}
               >
                 <Text style={componentStyles.metricChipText}>
-                  {(confianca * 100).toFixed(1)}% • {configConfianca.texto}
+                  {(confianca * 100).toFixed(1)}% · {configConfianca.texto}
                 </Text>
               </View>
 
@@ -183,8 +206,14 @@ export function ResultCard({ resultado, visible, onClose }) {
                     componentStyles.metricChipTime,
                   ]}
                 >
+                  <Feather
+                    name="clock"
+                    size={12}
+                    color={PALETTE.ink}
+                    style={componentStyles.metricChipIcon}
+                  />
                   <Text style={componentStyles.metricChipText}>
-                    ⚡ {resultado.tempoInferenciaMs} ms
+                    {resultado.tempoInferenciaMs} ms
                   </Text>
                 </View>
               )}
@@ -203,10 +232,18 @@ export function ResultCard({ resultado, visible, onClose }) {
 
             <View style={componentStyles.sectionHeaderRow}>
               <Text style={componentStyles.sectionTitle}>Probabilidades</Text>
-              <TouchableOpacity onPress={() => setMostrarTodas(!mostrarTodas)}>
+              <TouchableOpacity
+                style={componentStyles.toggleAllBtn}
+                onPress={() => setMostrarTodas(!mostrarTodas)}
+              >
                 <Text style={componentStyles.toggleAllBtnText}>
-                  {mostrarTodas ? 'Mostrar Top 3 ▲' : 'Ver todas ▼'}
+                  {mostrarTodas ? 'Mostrar Top 3' : 'Ver todas'}
                 </Text>
+                <Feather
+                  name={mostrarTodas ? 'chevron-up' : 'chevron-down'}
+                  size={14}
+                  color={PALETTE.teal}
+                />
               </TouchableOpacity>
             </View>
 
@@ -241,7 +278,18 @@ export function ResultCard({ resultado, visible, onClose }) {
 
             {vencedora.dica ? (
               <View style={componentStyles.tipBox}>
-                <Text style={componentStyles.tipText}>💡 {vencedora.dica}</Text>
+                <View style={componentStyles.tipHeaderRow}>
+                  <Feather
+                    name="info"
+                    size={13}
+                    color={PALETTE.ink}
+                    style={componentStyles.tipHeaderIcon}
+                  />
+                  <Text style={componentStyles.tipHeaderLabel}>
+                    Dica de escolha
+                  </Text>
+                </View>
+                <Text style={componentStyles.tipText}>{vencedora.dica}</Text>
               </View>
             ) : null}
 

@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { View, Text, Image, Animated, Easing } from 'react-native';
+import { Feather } from '@expo/vector-icons';
 import { componentStyles } from '../styles/components.styles';
 import { PALETTE } from '../constants/theme';
 
@@ -11,7 +12,7 @@ export function ScannerPreview({ imageUri, processando, theme }) {
     const loopFloat = Animated.loop(
       Animated.sequence([
         Animated.timing(floatAnim, {
-          toValue: -7,
+          toValue: -6,
           duration: 1400,
           easing: Easing.inOut(Easing.sin),
           useNativeDriver: true,
@@ -116,14 +117,18 @@ export function ScannerPreview({ imageUri, processando, theme }) {
         <View style={componentStyles.emptyStateBox}>
           <Animated.View
             style={[
-              componentStyles.emptyEmojiCircle,
+              componentStyles.emptyIconCircle,
               {
                 backgroundColor: theme.accentSoft,
                 transform: [{ translateY: floatAnim }],
               },
             ]}
           >
-            <Text style={componentStyles.emptyEmojiText}>🥭</Text>
+            <Feather
+              name="aperture"
+              size={34}
+              color={theme.accentText || PALETTE.ink}
+            />
           </Animated.View>
           <Text style={componentStyles.emptyTitle}>
             Pronto para reconhecer sua fruta

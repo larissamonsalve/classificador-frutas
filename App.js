@@ -8,6 +8,7 @@ import {
   TouchableOpacity,
 } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
+import { Feather } from '@expo/vector-icons';
 
 import { PALETTE, THEMES, THEME_ORDER } from './src/constants/theme';
 import {
@@ -182,6 +183,12 @@ export default function App() {
       ? '#D92D20'
       : PALETTE.coral;
 
+  const abas = [
+    { id: 'scanner', rotulo: 'Scanner', icon: 'camera' },
+    { id: 'historico', rotulo: `Histórico (${historico.length})`, icon: 'clock' },
+    { id: 'catalogo', rotulo: 'Frutas', icon: 'grid' },
+  ];
+
   return (
     <View style={[appStyles.screen, { backgroundColor: theme.pageBg }]}>
       <StatusBar
@@ -278,15 +285,15 @@ export default function App() {
         </View>
 
         <View style={appStyles.tabsWrapper}>
-          {[
-            { id: 'scanner', rotulo: '🔍 Scanner' },
-            {
-              id: 'historico',
-              rotulo: `🕘 Histórico (${historico.length})`,
-            },
-            { id: 'catalogo', rotulo: '🍍 Frutas' },
-          ].map((aba) => {
+          {abas.map((aba) => {
             const ativa = abaAtiva === aba.id;
+            const usarCorClara = ativa && theme.accentFill === PALETTE.teal;
+            const corIcone = usarCorClara
+              ? PALETTE.white
+              : ativa
+              ? PALETTE.ink
+              : PALETTE.inkSoft;
+
             return (
               <TouchableOpacity
                 key={aba.id}
@@ -296,14 +303,19 @@ export default function App() {
                   ativa && { backgroundColor: theme.accentFill },
                 ]}
               >
+                <Feather
+                  name={aba.icon}
+                  size={14}
+                  color={corIcone}
+                  style={appStyles.tabIcon}
+                />
                 <Text
                   style={[
                     appStyles.tabText,
                     ativa && appStyles.tabTextActive,
-                    ativa &&
-                      theme.accentFill === PALETTE.teal &&
-                      appStyles.tabTextLight,
+                    usarCorClara && appStyles.tabTextLight,
                   ]}
+                  numberOfLines={1}
                 >
                   {aba.rotulo}
                 </Text>
@@ -339,7 +351,12 @@ export default function App() {
                       appStyles.actionBtnDisabled,
                   ]}
                 >
-                  <Text style={appStyles.actionBtnEmoji}>📸</Text>
+                  <Feather
+                    name="camera"
+                    size={18}
+                    color={theme.primaryBtnText}
+                    style={appStyles.actionBtnIcon}
+                  />
                   <Text
                     style={[
                       appStyles.actionBtnText,
@@ -361,7 +378,12 @@ export default function App() {
                       appStyles.actionBtnDisabled,
                   ]}
                 >
-                  <Text style={appStyles.actionBtnEmoji}>🖼️</Text>
+                  <Feather
+                    name="image"
+                    size={18}
+                    color={theme.secondaryBtnText}
+                    style={appStyles.actionBtnIcon}
+                  />
                   <Text
                     style={[
                       appStyles.actionBtnText,
@@ -383,6 +405,12 @@ export default function App() {
                       ]}
                       onPress={() => setModalVisivel(true)}
                     >
+                      <Feather
+                        name="eye"
+                        size={13}
+                        color={PALETTE.ink}
+                        style={appStyles.reopenBtnIcon}
+                      />
                       <Text style={appStyles.reopenBtnText}>
                         Ver resultado ({resultado.vencedora?.nome})
                       </Text>
@@ -394,7 +422,13 @@ export default function App() {
                       style={appStyles.resetBtn}
                       onPress={limparAnaliseAtual}
                     >
-                      <Text style={appStyles.resetBtnText}>✕ Limpar foto</Text>
+                      <Feather
+                        name="x"
+                        size={13}
+                        color={PALETTE.inkSoft}
+                        style={appStyles.resetBtnIcon}
+                      />
+                      <Text style={appStyles.resetBtnText}>Limpar foto</Text>
                     </TouchableOpacity>
                   )}
                 </View>

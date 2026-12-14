@@ -23,16 +23,15 @@ export const componentStyles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 28,
   },
-  emptyEmojiCircle: {
-    width: 78,
-    height: 78,
-    borderRadius: 39,
+  emptyIconCircle: {
+    width: 76,
+    height: 76,
+    borderRadius: 38,
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: 12,
-  },
-  emptyEmojiText: {
-    fontSize: 38,
+    marginBottom: 14,
+    borderWidth: 1.5,
+    borderColor: 'rgba(19, 42, 46, 0.08)',
   },
   emptyTitle: {
     fontSize: 17,
@@ -143,10 +142,15 @@ export const componentStyles = StyleSheet.create({
     marginBottom: 12,
   },
   closeChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
     backgroundColor: '#F1F5F5',
-    paddingHorizontal: 12,
+    paddingHorizontal: 11,
     paddingVertical: 6,
     borderRadius: 12,
+  },
+  closeChipIcon: {
+    marginRight: 4,
   },
   closeChipText: {
     fontSize: 12,
@@ -157,16 +161,24 @@ export const componentStyles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
   },
-  fruitAvatar: {
-    width: 68,
-    height: 68,
-    borderRadius: 22,
+  fruitMonogramBox: {
+    width: 66,
+    height: 66,
+    borderRadius: 20,
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: 14,
+    borderWidth: 2,
+    borderColor: 'rgba(19, 42, 46, 0.12)',
   },
-  fruitAvatarEmoji: {
-    fontSize: 36,
+  fruitMonogramText: {
+    fontSize: 23,
+    fontWeight: '900',
+    letterSpacing: 1,
+    color: PALETTE.ink,
+  },
+  fruitMonogramLight: {
+    color: PALETTE.white,
   },
   fruitTitleBox: {
     flex: 1,
@@ -195,6 +207,8 @@ export const componentStyles = StyleSheet.create({
     marginTop: 16,
   },
   metricChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 12,
@@ -203,6 +217,9 @@ export const componentStyles = StyleSheet.create({
   },
   metricChipTime: {
     backgroundColor: '#FFF3E8',
+  },
+  metricChipIcon: {
+    marginRight: 5,
   },
   metricChipText: {
     fontSize: 12,
@@ -245,10 +262,15 @@ export const componentStyles = StyleSheet.create({
     color: PALETTE.ink,
     marginBottom: 10,
   },
+  toggleAllBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
   toggleAllBtnText: {
     fontSize: 12,
     fontWeight: '800',
     color: PALETTE.teal,
+    marginRight: 3,
   },
   probRow: {
     marginBottom: 11,
@@ -256,7 +278,18 @@ export const componentStyles = StyleSheet.create({
   probLabelRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
+    alignItems: 'center',
     marginBottom: 5,
+  },
+  probNameWrap: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  probColorDot: {
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+    marginRight: 8,
   },
   probFruitLabel: {
     fontSize: 13,
@@ -270,7 +303,7 @@ export const componentStyles = StyleSheet.create({
   },
   probTrack: {
     width: '100%',
-    height: 10,
+    height: 9,
     backgroundColor: '#F1F5F5',
     borderRadius: 6,
     overflow: 'hidden',
@@ -311,6 +344,21 @@ export const componentStyles = StyleSheet.create({
     padding: 13,
     backgroundColor: '#FFF9DB',
   },
+  tipHeaderRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 4,
+  },
+  tipHeaderIcon: {
+    marginRight: 6,
+  },
+  tipHeaderLabel: {
+    fontSize: 11,
+    fontWeight: '800',
+    textTransform: 'uppercase',
+    letterSpacing: 0.6,
+    color: PALETTE.ink,
+  },
   tipText: {
     fontSize: 13,
     color: PALETTE.ink,
@@ -345,7 +393,7 @@ export const componentStyles = StyleSheet.create({
     marginHorizontal: 4,
   },
   statValue: {
-    fontSize: 20,
+    fontSize: 19,
     fontWeight: '900',
     color: PALETTE.ink,
   },
@@ -363,10 +411,15 @@ export const componentStyles = StyleSheet.create({
     marginBottom: 12,
   },
   clearBtn: {
-    paddingHorizontal: 12,
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 11,
     paddingVertical: 6,
     borderRadius: 12,
     backgroundColor: PALETTE.pink,
+  },
+  clearBtnIcon: {
+    marginRight: 4,
   },
   clearBtnText: {
     fontSize: 12,
@@ -385,8 +438,8 @@ export const componentStyles = StyleSheet.create({
     borderColor: PALETTE.border,
   },
   historyThumb: {
-    width: 56,
-    height: 56,
+    width: 54,
+    height: 54,
     borderRadius: 14,
     alignItems: 'center',
     justifyContent: 'center',
@@ -396,6 +449,12 @@ export const componentStyles = StyleSheet.create({
   historyThumbImg: {
     width: '100%',
     height: '100%',
+  },
+  historyThumbSigla: {
+    fontSize: 18,
+    fontWeight: '900',
+    color: PALETTE.ink,
+    letterSpacing: 0.6,
   },
   historyInfo: {
     flex: 1,
@@ -463,16 +522,21 @@ export const componentStyles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
   },
-  catalogEmojiBox: {
-    width: 48,
-    height: 48,
+  catalogMonogramBox: {
+    width: 46,
+    height: 46,
     borderRadius: 14,
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: 12,
+    borderWidth: 1.5,
+    borderColor: 'rgba(19, 42, 46, 0.1)',
   },
-  catalogEmoji: {
-    fontSize: 25,
+  catalogMonogramText: {
+    fontSize: 15,
+    fontWeight: '900',
+    letterSpacing: 0.8,
+    color: PALETTE.ink,
   },
   catalogTextCol: {
     flex: 1,
@@ -488,11 +552,16 @@ export const componentStyles = StyleSheet.create({
     fontStyle: 'italic',
     color: PALETTE.inkSoft,
   },
+  catalogRightWrap: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
   catalogCalorieTag: {
     backgroundColor: '#F3F8F8',
-    paddingHorizontal: 10,
+    paddingHorizontal: 9,
     paddingVertical: 5,
     borderRadius: 10,
+    marginRight: 8,
   },
   catalogCalorieText: {
     fontSize: 11,
@@ -504,6 +573,21 @@ export const componentStyles = StyleSheet.create({
     paddingTop: 12,
     borderTopWidth: 1,
     borderTopColor: PALETTE.border,
+  },
+  catalogCategoryTag: {
+    alignSelf: 'flex-start',
+    backgroundColor: '#F3F8F8',
+    paddingHorizontal: 9,
+    paddingVertical: 3,
+    borderRadius: 8,
+    marginBottom: 8,
+  },
+  catalogCategoryText: {
+    fontSize: 11,
+    fontWeight: '700',
+    color: PALETTE.inkSoft,
+    textTransform: 'uppercase',
+    letterSpacing: 0.5,
   },
   catalogNutrientText: {
     fontSize: 12,

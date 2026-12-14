@@ -24,7 +24,7 @@ export const appStyles = StyleSheet.create({
     borderRadius: 75,
     top: -40,
     right: -30,
-    opacity: 0.32,
+    opacity: 0.28,
   },
   decorCircleTwo: {
     position: 'absolute',
@@ -33,7 +33,7 @@ export const appStyles = StyleSheet.create({
     borderRadius: 50,
     bottom: -25,
     left: -20,
-    opacity: 0.28,
+    opacity: 0.22,
   },
   headerTopRow: {
     flexDirection: 'row',
@@ -44,7 +44,7 @@ export const appStyles = StyleSheet.create({
   statusPill: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(255, 255, 255, 0.88)',
+    backgroundColor: 'rgba(255, 255, 255, 0.9)',
     paddingHorizontal: 11,
     paddingVertical: 5,
     borderRadius: 20,
@@ -61,9 +61,9 @@ export const appStyles = StyleSheet.create({
     color: PALETTE.ink,
   },
   heroTitle: {
-    fontSize: 28,
+    fontSize: 27,
     fontWeight: '900',
-    letterSpacing: -0.5,
+    letterSpacing: -0.6,
   },
   heroSubtitle: {
     fontSize: 13,
@@ -134,13 +134,18 @@ export const appStyles = StyleSheet.create({
   },
   tabButton: {
     flex: 1,
+    flexDirection: 'row',
     paddingVertical: 10,
+    paddingHorizontal: 6,
     borderRadius: 12,
     alignItems: 'center',
     justifyContent: 'center',
   },
+  tabIcon: {
+    marginRight: 6,
+  },
   tabText: {
-    fontSize: 13,
+    fontSize: 12,
     fontWeight: '700',
     color: PALETTE.inkSoft,
   },
@@ -189,8 +194,7 @@ export const appStyles = StyleSheet.create({
   actionBtnDisabled: {
     opacity: 0.5,
   },
-  actionBtnEmoji: {
-    fontSize: 18,
+  actionBtnIcon: {
     marginRight: 8,
   },
   actionBtnText: {
@@ -203,12 +207,17 @@ export const appStyles = StyleSheet.create({
     marginTop: 14,
   },
   reopenBtn: {
-    paddingHorizontal: 16,
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 15,
     paddingVertical: 9,
     borderRadius: 20,
     borderWidth: 1,
     borderColor: PALETTE.border,
     marginHorizontal: 5,
+  },
+  reopenBtnIcon: {
+    marginRight: 6,
   },
   reopenBtnText: {
     fontSize: 12,
@@ -216,13 +225,18 @@ export const appStyles = StyleSheet.create({
     color: PALETTE.ink,
   },
   resetBtn: {
-    paddingHorizontal: 16,
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 15,
     paddingVertical: 9,
     borderRadius: 20,
     backgroundColor: PALETTE.white,
     borderWidth: 1,
     borderColor: PALETTE.border,
     marginHorizontal: 5,
+  },
+  resetBtnIcon: {
+    marginRight: 5,
   },
   resetBtnText: {
     fontSize: 12,

@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
 import { View, Text, Image, TouchableOpacity } from 'react-native';
+import { Feather } from '@expo/vector-icons';
 import { componentStyles } from '../styles/components.styles';
 import { PALETTE } from '../constants/theme';
 
-function HistoryThumbnail({ uri, emoji, cor }) {
+function HistoryThumbnail({ uri, sigla, cor }) {
   const [falhou, setFalhou] = useState(false);
+  const textoClaro = cor === PALETTE.teal;
 
   return (
     <View style={[componentStyles.historyThumb, { backgroundColor: cor }]}>
@@ -15,7 +17,14 @@ function HistoryThumbnail({ uri, emoji, cor }) {
           onError={() => setFalhou(true)}
         />
       ) : (
-        <Text style={{ fontSize: 26 }}>{emoji}</Text>
+        <Text
+          style={[
+            componentStyles.historyThumbSigla,
+            textoClaro && componentStyles.fruitMonogramLight,
+          ]}
+        >
+          {sigla}
+        </Text>
       )}
     </View>
   );
@@ -31,7 +40,14 @@ export function HistoryTab({ historico, onSelectRegistro, onClear }) {
         ]}
       >
         <View style={componentStyles.emptyStateBox}>
-          <Text style={{ fontSize: 38, marginBottom: 8 }}>📋</Text>
+          <View
+            style={[
+              componentStyles.emptyIconCircle,
+              { backgroundColor: '#F1F7F7', width: 64, height: 64, borderRadius: 32 },
+            ]}
+          >
+            <Feather name="clock" size={28} color={PALETTE.teal} />
+          </View>
           <Text style={componentStyles.emptyTitle}>
             Nenhuma análise salva ainda
           </Text>
@@ -46,18 +62,22 @@ export function HistoryTab({ historico, onSelectRegistro, onClear }) {
 
   const total = historico.length;
   const mediaConfianca =
-    (historico.reduce((acc, cur) => acc + cur.vencedora.confianca, 0) / total) *
+    (historico.reduce(
+      (acc, cur) => acc + (cur.vencedora?.confianca || 0),
+      0
+    ) /
+      total) *
     100;
 
   const contagem = {};
-  let frutaTop = historico[0].vencedora.nome;
+  let frutaTop = historico[0].vencedora?.nome || '-';
   let maxCount = 0;
   historico.forEach((item) => {
-    const nome = item.vencedora.nome;
+    const nome = item.vencedora?.nome || '-';
     contagem[nome] = (contagem[nome] || 0) + 1;
     if (contagem[nome] > maxCount) {
       maxCount = contagem[nome];
-      frutaTop = `${item.vencedora.emoji} ${nome}`;
+      frutaTop = nome;
     }
   });
 
@@ -93,7 +113,7 @@ export function HistoryTab({ historico, onSelectRegistro, onClear }) {
           ]}
         >
           <Text
-            style={[componentStyles.statValue, { fontSize: 15 }]}
+            style={[componentStyles.statValue, { fontSize: 16 }]}
             numberOfLines={1}
           >
             {frutaTop}
@@ -107,45 +127,59 @@ export function HistoryTab({ historico, onSelectRegistro, onClear }) {
           Últimas capturas (toque para rever)
         </Text>
         <TouchableOpacity style={componentStyles.clearBtn} onPress={onClear}>
+          <Feather
+            name="trash-2"
+            size={12}
+            color={PALETTE.ink}
+            style={componentStyles.clearBtnIcon}
+          />
           <Text style={componentStyles.clearBtnText}>Limpar</Text>
         </TouchableOpacity>
       </View>
 
-      {historico.map((item) => (
-        <TouchableOpacity
-          key={item.id}
-          style={componentStyles.historyItemCard}
-          onPress={() => onSelectRegistro(item)}
-          activeOpacity={0.8}
-        >
-          <HistoryThumbnail
-            uri={item.imageUri}
-            emoji={item.vencedora.emoji}
-            cor={item.vencedora.cor}
-          />
+      {historico.map((item) => {
+        const nome = item.vencedora?.nome || 'Fruta';
+        const cor = item.vencedora?.cor || PALETTE.coral;
+        const sigla =
+          item.vencedora?.sigla || nome.slice(0, 2).toUpperCase();
+        const pct = ((item.vencedora?.confianca || 0) * 100).toFixed(0);
+        const badgeTextoClaro = cor === PALETTE.teal;
 
-          <View style={componentStyles.historyInfo}>
-            <Text style={componentStyles.historyFruitName}>
-              {item.vencedora.emoji} {item.vencedora.nome}
-            </Text>
-            <Text style={componentStyles.historyMeta}>
-              {item.dataCurta} às {item.criadoEm} • ⚡ {item.tempoInferenciaMs}{' '}
-              ms
-            </Text>
-          </View>
-
-          <View
-            style={[
-              componentStyles.historyBadge,
-              { backgroundColor: item.vencedora.cor },
-            ]}
+        return (
+          <TouchableOpacity
+            key={item.id}
+            style={componentStyles.historyItemCard}
+            onPress={() => onSelectRegistro(item)}
+            activeOpacity={0.8}
           >
-            <Text style={componentStyles.historyBadgeText}>
-              {(item.vencedora.confianca * 100).toFixed(0)}%
-            </Text>
-          </View>
-        </TouchableOpacity>
-      ))}
+            <HistoryThumbnail uri={item.imageUri} sigla={sigla} cor={cor} />
+
+            <View style={componentStyles.historyInfo}>
+              <Text style={componentStyles.historyFruitName}>{nome}</Text>
+              <Text style={componentStyles.historyMeta}>
+                {item.dataCurta} às {item.criadoEm} · {item.tempoInferenciaMs}{' '}
+                ms
+              </Text>
+            </View>
+
+            <View
+              style={[
+                componentStyles.historyBadge,
+                { backgroundColor: cor },
+              ]}
+            >
+              <Text
+                style={[
+                  componentStyles.historyBadgeText,
+                  badgeTextoClaro && componentStyles.fruitMonogramLight,
+                ]}
+              >
+                {pct}%
+              </Text>
+            </View>
+          </TouchableOpacity>
+        );
+      })}
     </View>
   );
 }
