@@ -112,13 +112,20 @@ export const componentStyles = StyleSheet.create({
     fontWeight: '700',
   },
 
-  // Result Card
-  resultCard: {
-    marginTop: 20,
+  // Modal de Resultado
+  modalBackdrop: {
+    flex: 1,
+    backgroundColor: 'rgba(19, 42, 46, 0.58)',
+    justifyContent: 'center',
+    paddingHorizontal: 18,
+    paddingVertical: 28,
+  },
+  modalCard: {
     backgroundColor: PALETTE.white,
     borderRadius: 24,
     overflow: 'hidden',
-    elevation: 4,
+    elevation: 8,
+    maxHeight: '88%',
     borderWidth: 1,
     borderColor: PALETTE.border,
   },
@@ -129,10 +136,26 @@ export const componentStyles = StyleSheet.create({
   resultInner: {
     padding: 20,
   },
+  modalTopBar: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 12,
+  },
+  closeChip: {
+    backgroundColor: '#F1F5F5',
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 12,
+  },
+  closeChipText: {
+    fontSize: 12,
+    fontWeight: '800',
+    color: PALETTE.ink,
+  },
   resultHeaderRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 14,
   },
   fruitAvatar: {
     width: 68,
@@ -140,6 +163,7 @@ export const componentStyles = StyleSheet.create({
     borderRadius: 22,
     alignItems: 'center',
     justifyContent: 'center',
+    marginRight: 14,
   },
   fruitAvatarEmoji: {
     fontSize: 36,
@@ -168,16 +192,17 @@ export const componentStyles = StyleSheet.create({
   metricsRow: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: 8,
     marginTop: 16,
   },
   metricChip: {
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 12,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 5,
+    marginRight: 8,
+    marginBottom: 6,
+  },
+  metricChipTime: {
+    backgroundColor: '#FFF3E8',
   },
   metricChipText: {
     fontSize: 12,
@@ -185,7 +210,7 @@ export const componentStyles = StyleSheet.create({
     color: PALETTE.ink,
   },
   lowConfidenceBox: {
-    marginTop: 14,
+    marginTop: 10,
     backgroundColor: '#FFF3F5',
     borderWidth: 1,
     borderColor: PALETTE.pink,
@@ -201,7 +226,7 @@ export const componentStyles = StyleSheet.create({
   divider: {
     height: 1,
     backgroundColor: PALETTE.border,
-    marginVertical: 18,
+    marginVertical: 16,
   },
   sectionHeaderRow: {
     flexDirection: 'row',
@@ -213,6 +238,12 @@ export const componentStyles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '800',
     color: PALETTE.ink,
+  },
+  sectionTitleSpaced: {
+    fontSize: 14,
+    fontWeight: '800',
+    color: PALETTE.ink,
+    marginBottom: 10,
   },
   toggleAllBtnText: {
     fontSize: 12,
@@ -250,7 +281,7 @@ export const componentStyles = StyleSheet.create({
   },
   nutritionGrid: {
     flexDirection: 'row',
-    gap: 10,
+    justifyContent: 'space-between',
     marginTop: 4,
   },
   nutritionBox: {
@@ -260,6 +291,7 @@ export const componentStyles = StyleSheet.create({
     padding: 12,
     borderWidth: 1,
     borderColor: PALETTE.border,
+    marginHorizontal: 4,
   },
   nutritionLabel: {
     fontSize: 11,
@@ -277,6 +309,7 @@ export const componentStyles = StyleSheet.create({
     marginTop: 12,
     borderRadius: 14,
     padding: 13,
+    backgroundColor: '#FFF9DB',
   },
   tipText: {
     fontSize: 13,
@@ -284,11 +317,23 @@ export const componentStyles = StyleSheet.create({
     lineHeight: 19,
     fontWeight: '600',
   },
+  modalDoneBtn: {
+    marginTop: 18,
+    backgroundColor: PALETTE.ink,
+    paddingVertical: 13,
+    borderRadius: 14,
+    alignItems: 'center',
+  },
+  modalDoneBtnText: {
+    color: PALETTE.white,
+    fontWeight: '800',
+    fontSize: 14,
+  },
 
   // History Tab
   statsRow: {
     flexDirection: 'row',
-    gap: 10,
+    justifyContent: 'space-between',
     marginBottom: 16,
   },
   statCard: {
@@ -297,6 +342,7 @@ export const componentStyles = StyleSheet.create({
     padding: 13,
     alignItems: 'center',
     elevation: 2,
+    marginHorizontal: 4,
   },
   statValue: {
     fontSize: 20,
@@ -337,7 +383,6 @@ export const componentStyles = StyleSheet.create({
     elevation: 2,
     borderWidth: 1,
     borderColor: PALETTE.border,
-    gap: 12,
   },
   historyThumb: {
     width: 56,
@@ -346,6 +391,7 @@ export const componentStyles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     overflow: 'hidden',
+    marginRight: 12,
   },
   historyThumbImg: {
     width: '100%',
@@ -353,6 +399,7 @@ export const componentStyles = StyleSheet.create({
   },
   historyInfo: {
     flex: 1,
+    marginRight: 8,
   },
   historyFruitName: {
     fontSize: 16,
@@ -375,50 +422,33 @@ export const componentStyles = StyleSheet.create({
     color: PALETTE.ink,
   },
 
-  // Catalog Tab
-  modelSpecCard: {
-    backgroundColor: PALETTE.teal,
+  // Catalog Tab (Guia de Frutas)
+  guideBannerCard: {
+    backgroundColor: PALETTE.yellow,
     borderRadius: 22,
     padding: 18,
-    marginBottom: 18,
-    elevation: 3,
+    marginBottom: 16,
+    elevation: 2,
   },
-  modelSpecOverline: {
-    color: PALETTE.yellow,
+  guideBannerOverline: {
+    color: PALETTE.ink,
     fontSize: 11,
     fontWeight: '800',
     letterSpacing: 1,
     textTransform: 'uppercase',
   },
-  modelSpecTitle: {
-    color: PALETTE.white,
+  guideBannerTitle: {
+    color: PALETTE.ink,
     fontSize: 20,
     fontWeight: '900',
     marginTop: 4,
   },
-  modelSpecFlow: {
-    color: '#E0FAFA',
+  guideBannerSubtitle: {
+    color: PALETTE.inkSoft,
     fontSize: 12,
     fontWeight: '600',
     marginTop: 6,
     lineHeight: 18,
-  },
-  specBadgesRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 8,
-    marginTop: 12,
-  },
-  specPill: {
-    backgroundColor: 'rgba(255, 255, 255, 0.18)',
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-    borderRadius: 10,
-  },
-  specPillText: {
-    color: PALETTE.white,
-    fontSize: 11,
-    fontWeight: '700',
   },
   catalogCard: {
     backgroundColor: PALETTE.white,
@@ -432,7 +462,6 @@ export const componentStyles = StyleSheet.create({
   catalogTopRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
   },
   catalogEmojiBox: {
     width: 48,
@@ -440,9 +469,14 @@ export const componentStyles = StyleSheet.create({
     borderRadius: 14,
     alignItems: 'center',
     justifyContent: 'center',
+    marginRight: 12,
   },
   catalogEmoji: {
     fontSize: 25,
+  },
+  catalogTextCol: {
+    flex: 1,
+    marginRight: 8,
   },
   catalogFruitTitle: {
     fontSize: 16,
@@ -455,7 +489,6 @@ export const componentStyles = StyleSheet.create({
     color: PALETTE.inkSoft,
   },
   catalogCalorieTag: {
-    marginLeft: 'auto',
     backgroundColor: '#F3F8F8',
     paddingHorizontal: 10,
     paddingVertical: 5,

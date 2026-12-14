@@ -38,6 +38,7 @@ export default function App() {
   const [imageUri, setImageUri] = useState(null);
   const [processando, setProcessando] = useState(false);
   const [resultado, setResultado] = useState(null);
+  const [modalVisivel, setModalVisivel] = useState(false);
   const [historico, setHistorico] = useState([]);
 
   const theme = THEMES[temaKey] || THEMES.coral;
@@ -65,7 +66,10 @@ export default function App() {
 
   async function analisarFoto(uri) {
     if (!modeloPronto) {
-      Alert.alert('Aguarde', 'O modelo TFLite ainda está inicializando.');
+      Alert.alert(
+        'Aguarde',
+        'O aplicativo ainda está terminando de carregar.'
+      );
       return;
     }
 
@@ -73,9 +77,11 @@ export default function App() {
       setImageUri(uri);
       setProcessando(true);
       setResultado(null);
+      setModalVisivel(false);
 
       const previsao = await executarPrevisaoFruta(modelo, uri);
       setResultado(previsao);
+      setModalVisivel(true);
 
       if (modoTema === 'auto' && previsao.vencedora?.themeKey) {
         setTemaKey(previsao.vencedora.themeKey);
@@ -155,6 +161,7 @@ export default function App() {
       setTemaKey(registro.vencedora.themeKey);
     }
     setAbaAtiva('scanner');
+    setModalVisivel(true);
   }
 
   async function confirmarLimpezaHistorico() {
@@ -165,6 +172,7 @@ export default function App() {
   function limparAnaliseAtual() {
     setImageUri(null);
     setResultado(null);
+    setModalVisivel(false);
   }
 
   const corDotStatus =
@@ -187,7 +195,6 @@ export default function App() {
         contentContainerStyle={appStyles.scrollContent}
         showsVerticalScrollIndicator={false}
       >
-        {/* Cabeçalho Tropical Punch */}
         <View
           style={[appStyles.headerHero, { backgroundColor: theme.headerBg }]}
         >
@@ -205,8 +212,8 @@ export default function App() {
           />
 
           <View style={appStyles.headerTopRow}>
-            <Text style={[appStyles.appTag, { color: theme.headerSubtext }]}>
-              Tropical Punch IA
+            <Text style={[appStyles.heroTitle, { color: theme.headerText }]}>
+              Detector de Frutas
             </Text>
 
             <View style={appStyles.statusPill}>
@@ -217,23 +224,19 @@ export default function App() {
                 ]}
               />
               <Text style={appStyles.statusText}>
-                {statusModelo === 'loading' && 'Carregando IA...'}
-                {statusModelo === 'loaded' && 'TFLite Offline'}
-                {statusModelo === 'error' && 'Erro no Modelo'}
+                {statusModelo === 'loading' && 'Carregando...'}
+                {statusModelo === 'loaded' && 'Pronto'}
+                {statusModelo === 'error' && 'Erro'}
               </Text>
             </View>
           </View>
 
-          <Text style={[appStyles.heroTitle, { color: theme.headerText }]}>
-            Detector de Frutas
-          </Text>
           <Text
             style={[appStyles.heroSubtitle, { color: theme.headerSubtext }]}
           >
-            Reconhecimento instantâneo via visão computacional
+            Aponte a câmera ou envie uma foto para identificar
           </Text>
 
-          {/* Seletor de Cores da Paleta */}
           <View style={appStyles.paletteBar}>
             <Text style={appStyles.paletteLabel}>Tema:</Text>
             <View style={appStyles.swatchesRow}>
@@ -274,7 +277,6 @@ export default function App() {
           </View>
         </View>
 
-        {/* Navegação em Abas */}
         <View style={appStyles.tabsWrapper}>
           {[
             { id: 'scanner', rotulo: '🔍 Scanner' },
@@ -282,7 +284,7 @@ export default function App() {
               id: 'historico',
               rotulo: `🕘 Histórico (${historico.length})`,
             },
-            { id: 'catalogo', rotulo: '🍍 9 Frutas' },
+            { id: 'catalogo', rotulo: '🍍 Frutas' },
           ].map((aba) => {
             const ativa = abaAtiva === aba.id;
             return (
@@ -299,9 +301,8 @@ export default function App() {
                     appStyles.tabText,
                     ativa && appStyles.tabTextActive,
                     ativa &&
-                      theme.accentFill === PALETTE.teal && {
-                        color: PALETTE.white,
-                      },
+                      theme.accentFill === PALETTE.teal &&
+                      appStyles.tabTextLight,
                   ]}
                 >
                   {aba.rotulo}
@@ -311,7 +312,6 @@ export default function App() {
           })}
         </View>
 
-        {/* Conteúdo da Aba Selecionada */}
         <View style={appStyles.bodyContainer}>
           {erroDetalhe !== '' && (
             <View style={appStyles.errorBox}>
@@ -373,19 +373,31 @@ export default function App() {
                 </AnimatedButton>
               </View>
 
-              {imageUri && !processando && (
-                <TouchableOpacity
-                  style={appStyles.resetBtn}
-                  onPress={limparAnaliseAtual}
-                >
-                  <Text style={appStyles.resetBtnText}>
-                    ✕ Limpar foto atual
-                  </Text>
-                </TouchableOpacity>
-              )}
+              {!processando && (imageUri || resultado) && (
+                <View style={appStyles.quickActionsRow}>
+                  {resultado && (
+                    <TouchableOpacity
+                      style={[
+                        appStyles.reopenBtn,
+                        { backgroundColor: theme.accentSoft },
+                      ]}
+                      onPress={() => setModalVisivel(true)}
+                    >
+                      <Text style={appStyles.reopenBtnText}>
+                        Ver resultado ({resultado.vencedora?.nome})
+                      </Text>
+                    </TouchableOpacity>
+                  )}
 
-              {!processando && resultado && (
-                <ResultCard resultado={resultado} />
+                  {imageUri && (
+                    <TouchableOpacity
+                      style={appStyles.resetBtn}
+                      onPress={limparAnaliseAtual}
+                    >
+                      <Text style={appStyles.resetBtnText}>✕ Limpar foto</Text>
+                    </TouchableOpacity>
+                  )}
+                </View>
               )}
             </>
           )}
@@ -401,6 +413,12 @@ export default function App() {
           {abaAtiva === 'catalogo' && <CatalogTab />}
         </View>
       </ScrollView>
+
+      <ResultCard
+        resultado={resultado}
+        visible={modalVisivel}
+        onClose={() => setModalVisivel(false)}
+      />
     </View>
   );
 }

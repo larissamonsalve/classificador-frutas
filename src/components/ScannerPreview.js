@@ -106,7 +106,7 @@ export function ScannerPreview({ imageUri, processando, theme }) {
               />
               <View style={componentStyles.scanStatusPill}>
                 <Text style={componentStyles.scanStatusText}>
-                  Extraindo pixels RGB 224×224...
+                  Analisando imagem...
                 </Text>
               </View>
             </View>
@@ -130,7 +130,7 @@ export function ScannerPreview({ imageUri, processando, theme }) {
           </Text>
           <Text style={componentStyles.emptySubtitle}>
             Aponte a câmera do celular ou escolha uma foto da galeria para
-            rodar a rede neural MobileNetV2 offline.
+            identificar a fruta.
           </Text>
         </View>
       )}

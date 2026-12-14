@@ -39,13 +39,7 @@ export const appStyles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 12,
-  },
-  appTag: {
-    fontSize: 11,
-    fontWeight: '800',
-    letterSpacing: 1.2,
-    textTransform: 'uppercase',
+    marginBottom: 8,
   },
   statusPill: {
     flexDirection: 'row',
@@ -54,12 +48,12 @@ export const appStyles = StyleSheet.create({
     paddingHorizontal: 11,
     paddingVertical: 5,
     borderRadius: 20,
-    gap: 6,
   },
   statusDot: {
     width: 8,
     height: 8,
     borderRadius: 4,
+    marginRight: 6,
   },
   statusText: {
     fontSize: 11,
@@ -94,7 +88,6 @@ export const appStyles = StyleSheet.create({
   swatchesRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
   },
   autoChip: {
     paddingHorizontal: 9,
@@ -102,6 +95,7 @@ export const appStyles = StyleSheet.create({
     borderRadius: 12,
     borderWidth: 1.5,
     borderColor: PALETTE.ink,
+    marginRight: 8,
   },
   autoChipActive: {
     backgroundColor: PALETTE.ink,
@@ -121,6 +115,7 @@ export const appStyles = StyleSheet.create({
     borderWidth: 2,
     borderColor: PALETTE.white,
     elevation: 2,
+    marginLeft: 6,
   },
   swatchSelected: {
     borderColor: PALETTE.ink,
@@ -153,6 +148,9 @@ export const appStyles = StyleSheet.create({
     color: PALETTE.ink,
     fontWeight: '900',
   },
+  tabTextLight: {
+    color: PALETTE.white,
+  },
   bodyContainer: {
     paddingHorizontal: 20,
     paddingTop: 18,
@@ -172,11 +170,12 @@ export const appStyles = StyleSheet.create({
   },
   actionsRow: {
     flexDirection: 'row',
-    gap: 12,
+    justifyContent: 'space-between',
     marginTop: 16,
   },
   actionBtnWrapper: {
     flex: 1,
+    marginHorizontal: 5,
   },
   actionBtn: {
     paddingVertical: 15,
@@ -185,7 +184,6 @@ export const appStyles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     flexDirection: 'row',
-    gap: 8,
     elevation: 3,
   },
   actionBtnDisabled: {
@@ -193,20 +191,38 @@ export const appStyles = StyleSheet.create({
   },
   actionBtnEmoji: {
     fontSize: 18,
+    marginRight: 8,
   },
   actionBtnText: {
     fontSize: 15,
     fontWeight: '800',
   },
-  resetBtn: {
-    alignSelf: 'center',
+  quickActionsRow: {
+    flexDirection: 'row',
+    justifyContent: 'center',
     marginTop: 14,
+  },
+  reopenBtn: {
     paddingHorizontal: 16,
-    paddingVertical: 8,
+    paddingVertical: 9,
+    borderRadius: 20,
+    borderWidth: 1,
+    borderColor: PALETTE.border,
+    marginHorizontal: 5,
+  },
+  reopenBtnText: {
+    fontSize: 12,
+    fontWeight: '800',
+    color: PALETTE.ink,
+  },
+  resetBtn: {
+    paddingHorizontal: 16,
+    paddingVertical: 9,
     borderRadius: 20,
     backgroundColor: PALETTE.white,
     borderWidth: 1,
     borderColor: PALETTE.border,
+    marginHorizontal: 5,
   },
   resetBtnText: {
     fontSize: 12,
