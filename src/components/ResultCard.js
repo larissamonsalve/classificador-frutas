@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import {
   View,
   Text,
+  Image,
   Animated,
   TouchableOpacity,
   Modal,
@@ -9,12 +10,14 @@ import {
   Pressable,
 } from 'react-native';
 import { Feather } from '@expo/vector-icons';
+import { obterFrutaCatalogo } from '../constants/fruitsData';
 import { componentStyles } from '../styles/components.styles';
 import { PALETTE } from '../constants/theme';
 
 function ProbabilityBar({ item, destacar }) {
   const widthAnim = useRef(new Animated.Value(0)).current;
   const pct = Math.max(0, Math.min(100, (item?.confianca || 0) * 100));
+  const frutaRef = obterFrutaCatalogo(item);
 
   useEffect(() => {
     widthAnim.setValue(0);
@@ -34,12 +37,19 @@ function ProbabilityBar({ item, destacar }) {
     <View style={componentStyles.probRow}>
       <View style={componentStyles.probLabelRow}>
         <View style={componentStyles.probNameWrap}>
-          <View
-            style={[
-              componentStyles.probColorDot,
-              { backgroundColor: item?.cor || PALETTE.teal },
-            ]}
-          />
+          {frutaRef?.imagem ? (
+            <Image
+              source={frutaRef.imagem}
+              style={componentStyles.probMiniThumb}
+            />
+          ) : (
+            <View
+              style={[
+                componentStyles.probColorDot,
+                { backgroundColor: item?.cor || PALETTE.teal },
+              ]}
+            />
+          )}
           <Text style={componentStyles.probFruitLabel}>{item?.nome}</Text>
         </View>
         <Text style={componentStyles.probPctLabel}>{pct.toFixed(1)}%</Text>
@@ -90,6 +100,8 @@ export function ResultCard({ resultado, visible, onClose }) {
   if (!resultado) return null;
 
   const vencedora = resultado.vencedora || {};
+  const frutaCatalogo = obterFrutaCatalogo(vencedora);
+  const imagemFruta = frutaCatalogo?.imagem || null;
   const sigla =
     vencedora.sigla || (vencedora.nome || 'FR').slice(0, 2).toUpperCase();
   const corVencedora = vencedora.cor || PALETTE.coral;
@@ -163,18 +175,25 @@ export function ResultCard({ resultado, visible, onClose }) {
             <View style={componentStyles.resultHeaderRow}>
               <View
                 style={[
-                  componentStyles.fruitMonogramBox,
-                  { backgroundColor: corVencedora },
+                  componentStyles.fruitAvatarBox,
+                  { backgroundColor: corVencedora, borderColor: corVencedora },
                 ]}
               >
-                <Text
-                  style={[
-                    componentStyles.fruitMonogramText,
-                    textoClaroNoAvatar && componentStyles.fruitMonogramLight,
-                  ]}
-                >
-                  {sigla}
-                </Text>
+                {imagemFruta ? (
+                  <Image
+                    source={imagemFruta}
+                    style={componentStyles.fruitAvatarImage}
+                  />
+                ) : (
+                  <Text
+                    style={[
+                      componentStyles.fruitMonogramText,
+                      textoClaroNoAvatar && componentStyles.fruitMonogramLight,
+                    ]}
+                  >
+                    {sigla}
+                  </Text>
+                )}
               </View>
 
               <View style={componentStyles.fruitTitleBox}>

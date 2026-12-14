@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { View, Text, Image, Animated, Easing } from 'react-native';
-import { Feather } from '@expo/vector-icons';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { componentStyles } from '../styles/components.styles';
 import { PALETTE } from '../constants/theme';
 
@@ -54,6 +54,8 @@ export function ScannerPreview({ imageUri, processando, theme }) {
     loopLaser.start();
     return () => loopLaser.stop();
   }, [processando, laserY]);
+
+  const corIcone = theme.accentText || PALETTE.ink;
 
   return (
     <View
@@ -117,19 +119,45 @@ export function ScannerPreview({ imageUri, processando, theme }) {
         <View style={componentStyles.emptyStateBox}>
           <Animated.View
             style={[
-              componentStyles.emptyIconCircle,
+              componentStyles.emptyIconFrame,
               {
                 backgroundColor: theme.accentSoft,
                 transform: [{ translateY: floatAnim }],
               },
             ]}
           >
-            <Feather
-              name="aperture"
+            <View
+              style={[
+                componentStyles.miniCornerTL,
+                { borderColor: corIcone },
+              ]}
+            />
+            <View
+              style={[
+                componentStyles.miniCornerTR,
+                { borderColor: corIcone },
+              ]}
+            />
+            <View
+              style={[
+                componentStyles.miniCornerBL,
+                { borderColor: corIcone },
+              ]}
+            />
+            <View
+              style={[
+                componentStyles.miniCornerBR,
+                { borderColor: corIcone },
+              ]}
+            />
+
+            <MaterialCommunityIcons
+              name="food-apple-outline"
               size={34}
-              color={theme.accentText || PALETTE.ink}
+              color={corIcone}
             />
           </Animated.View>
+
           <Text style={componentStyles.emptyTitle}>
             Pronto para reconhecer sua fruta
           </Text>

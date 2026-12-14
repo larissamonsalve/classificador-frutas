@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, TouchableOpacity } from 'react-native';
+import { View, Text, Image, TouchableOpacity } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { FRUITS_DATA } from '../constants/fruitsData';
 import { componentStyles } from '../styles/components.styles';
@@ -29,9 +29,6 @@ export function CatalogTab() {
         const chave = fruta.index ?? idx;
         const expandida = abertaId === chave;
         const cor = fruta.cor || PALETTE.pink;
-        const sigla =
-          fruta.sigla || (fruta.nome || 'FR').slice(0, 2).toUpperCase();
-        const textoClaro = cor === PALETTE.teal;
 
         return (
           <TouchableOpacity
@@ -43,18 +40,14 @@ export function CatalogTab() {
             <View style={componentStyles.catalogTopRow}>
               <View
                 style={[
-                  componentStyles.catalogMonogramBox,
-                  { backgroundColor: cor },
+                  componentStyles.catalogThumbBox,
+                  { backgroundColor: cor, borderColor: cor },
                 ]}
               >
-                <Text
-                  style={[
-                    componentStyles.catalogMonogramText,
-                    textoClaro && componentStyles.fruitMonogramLight,
-                  ]}
-                >
-                  {sigla}
-                </Text>
+                <Image
+                  source={fruta.imagem}
+                  style={componentStyles.catalogThumbImage}
+                />
               </View>
 
               <View style={componentStyles.catalogTextCol}>

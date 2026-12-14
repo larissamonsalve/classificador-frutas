@@ -14,6 +14,7 @@ export const FRUITS_DATA = [
     dica: 'Rica em fibras solúveis que auxiliam na saciedade. Prefira frutos firmes e de casca íntegra.',
     cor: PALETTE.pink,
     themeKey: 'pink',
+    imagem: require('../../assets/frutas/maca.jpg'),
   },
   {
     index: 1,
@@ -27,6 +28,7 @@ export const FRUITS_DATA = [
     dica: 'Fonte rápida de energia natural que ajuda na prevenção de cãibras musculares.',
     cor: PALETTE.yellow,
     themeKey: 'yellow',
+    imagem: require('../../assets/frutas/banana.jpg'),
   },
   {
     index: 2,
@@ -40,6 +42,7 @@ export const FRUITS_DATA = [
     dica: 'Rica em antioxidantes anti-inflamatórios que favorecem a recuperação muscular.',
     cor: PALETTE.pink,
     themeKey: 'pink',
+    imagem: require('../../assets/frutas/cereja.jpg'),
   },
   {
     index: 3,
@@ -53,6 +56,7 @@ export const FRUITS_DATA = [
     dica: 'Fruta tropical de polpa doce e caramelada; está no ponto ideal quando cede levemente ao toque.',
     cor: PALETTE.coral,
     themeKey: 'coral',
+    imagem: require('../../assets/frutas/sapoti.jpg'),
   },
   {
     index: 4,
@@ -66,6 +70,7 @@ export const FRUITS_DATA = [
     dica: 'Os polifenóis concentrados na casca atuam na proteção cardiovascular.',
     cor: PALETTE.pink,
     themeKey: 'pink',
+    imagem: require('../../assets/frutas/uva.jpg'),
   },
   {
     index: 5,
@@ -79,6 +84,7 @@ export const FRUITS_DATA = [
     dica: 'Apenas uma unidade supre quase 100% da recomendação diária de Vitamina C.',
     cor: PALETTE.teal,
     themeKey: 'teal',
+    imagem: require('../../assets/frutas/kiwi.jpg'),
   },
   {
     index: 6,
@@ -92,6 +98,7 @@ export const FRUITS_DATA = [
     dica: 'O aroma adocicado próximo ao cabinho é o melhor indicador de maturação natural.',
     cor: PALETTE.coral,
     themeKey: 'coral',
+    imagem: require('../../assets/frutas/manga.jpg'),
   },
   {
     index: 7,
@@ -105,6 +112,7 @@ export const FRUITS_DATA = [
     dica: 'Frutas mais pesadas em relação ao seu tamanho costumam ser as mais suculentas.',
     cor: PALETTE.coral,
     themeKey: 'coral',
+    imagem: require('../../assets/frutas/laranja.jpg'),
   },
   {
     index: 8,
@@ -118,5 +126,18 @@ export const FRUITS_DATA = [
     dica: 'Baixíssima caloria; lave apenas imediatamente antes de consumir para conservar melhor.',
     cor: PALETTE.pink,
     themeKey: 'pink',
+    imagem: require('../../assets/frutas/morango.jpg'),
   },
 ];
+
+// Garante que itens antigos salvos no histórico sempre encontrem a foto certa
+export function obterFrutaCatalogo(item) {
+  if (!item) return null;
+  if (typeof item.index === 'number' && FRUITS_DATA[item.index]) {
+    return FRUITS_DATA[item.index];
+  }
+  if (item.nome) {
+    return FRUITS_DATA.find((f) => f.nome === item.nome) || null;
+  }
+  return null;
+}

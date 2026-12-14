@@ -23,9 +23,13 @@ import {
 import { AnimatedButton } from './src/components/AnimatedButton';
 import { ScannerPreview } from './src/components/ScannerPreview';
 import { ResultCard } from './src/components/ResultCard';
+import { LowConfidenceModal } from './src/components/LowConfidenceModal';
 import { HistoryTab } from './src/components/HistoryTab';
 import { CatalogTab } from './src/components/CatalogTab';
 import { appStyles } from './src/styles/app.styles';
+
+// Abaixo de 50% (0.50), exibe a janela de aviso em vez de confirmar a fruta
+const CONFIANCA_MINIMA = 0.50;
 
 export default function App() {
   const [modelo, setModelo] = useState(null);
@@ -40,6 +44,10 @@ export default function App() {
   const [processando, setProcessando] = useState(false);
   const [resultado, setResultado] = useState(null);
   const [modalVisivel, setModalVisivel] = useState(false);
+
+  const [tentativaBaixa, setTentativaBaixa] = useState(null);
+  const [avisoVisivel, setAvisoVisivel] = useState(false);
+
   const [historico, setHistorico] = useState([]);
 
   const theme = THEMES[temaKey] || THEMES.coral;
@@ -78,9 +86,20 @@ export default function App() {
       setImageUri(uri);
       setProcessando(true);
       setResultado(null);
+      setTentativaBaixa(null);
       setModalVisivel(false);
+      setAvisoVisivel(false);
 
       const previsao = await executarPrevisaoFruta(modelo, uri);
+      const confianca = previsao.vencedora?.confianca || 0;
+
+      // Se a confiança for muito baixa, abre o aviso e não salva no histórico
+      if (confianca < CONFIANCA_MINIMA) {
+        setTentativaBaixa(previsao);
+        setAvisoVisivel(true);
+        return;
+      }
+
       setResultado(previsao);
       setModalVisivel(true);
 
@@ -98,6 +117,7 @@ export default function App() {
   }
 
   async function abrirCamera() {
+    setAvisoVisivel(false);
     const permissao = await ImagePicker.requestCameraPermissionsAsync();
     if (!permissao.granted) {
       Alert.alert(
@@ -120,6 +140,7 @@ export default function App() {
   }
 
   async function abrirGaleria() {
+    setAvisoVisivel(false);
     const permissao = await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (!permissao.granted) {
       Alert.alert(
@@ -141,6 +162,16 @@ export default function App() {
     }
   }
 
+  function verPalpiteMesmoAssim() {
+    if (!tentativaBaixa) return;
+    setAvisoVisivel(false);
+    setResultado(tentativaBaixa);
+    if (modoTema === 'auto' && tentativaBaixa.vencedora?.themeKey) {
+      setTemaKey(tentativaBaixa.vencedora.themeKey);
+    }
+    setModalVisivel(true);
+  }
+
   function selecionarCorManual(novaKey) {
     setModoTema('manual');
     setTemaKey(novaKey);
@@ -158,6 +189,7 @@ export default function App() {
   function abrirItemDoHistorico(registro) {
     setImageUri(registro.imageUri);
     setResultado(registro);
+    setTentativaBaixa(null);
     if (modoTema === 'auto' && registro.vencedora?.themeKey) {
       setTemaKey(registro.vencedora.themeKey);
     }
@@ -173,7 +205,9 @@ export default function App() {
   function limparAnaliseAtual() {
     setImageUri(null);
     setResultado(null);
+    setTentativaBaixa(null);
     setModalVisivel(false);
+    setAvisoVisivel(false);
   }
 
   const corDotStatus =
@@ -185,7 +219,11 @@ export default function App() {
 
   const abas = [
     { id: 'scanner', rotulo: 'Scanner', icon: 'camera' },
-    { id: 'historico', rotulo: `Histórico (${historico.length})`, icon: 'clock' },
+    {
+      id: 'historico',
+      rotulo: `Histórico (${historico.length})`,
+      icon: 'clock',
+    },
     { id: 'catalogo', rotulo: 'Frutas', icon: 'grid' },
   ];
 
@@ -452,6 +490,15 @@ export default function App() {
         resultado={resultado}
         visible={modalVisivel}
         onClose={() => setModalVisivel(false)}
+      />
+
+      <LowConfidenceModal
+        visible={avisoVisivel}
+        tentativa={tentativaBaixa}
+        onClose={() => setAvisoVisivel(false)}
+        onRetryCamera={abrirCamera}
+        onRetryGallery={abrirGaleria}
+        onForceView={verPalpiteMesmoAssim}
       />
     </View>
   );

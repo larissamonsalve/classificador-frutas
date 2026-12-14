@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
 import { View, Text, Image, TouchableOpacity } from 'react-native';
 import { Feather } from '@expo/vector-icons';
+import { obterFrutaCatalogo } from '../constants/fruitsData';
 import { componentStyles } from '../styles/components.styles';
 import { PALETTE } from '../constants/theme';
 
-function HistoryThumbnail({ uri, sigla, cor }) {
+function HistoryThumbnail({ uri, imagemReserva, sigla, cor }) {
   const [falhou, setFalhou] = useState(false);
   const textoClaro = cor === PALETTE.teal;
 
@@ -15,6 +16,11 @@ function HistoryThumbnail({ uri, sigla, cor }) {
           source={{ uri }}
           style={componentStyles.historyThumbImg}
           onError={() => setFalhou(true)}
+        />
+      ) : imagemReserva ? (
+        <Image
+          source={imagemReserva}
+          style={componentStyles.historyThumbImg}
         />
       ) : (
         <Text
@@ -43,7 +49,7 @@ export function HistoryTab({ historico, onSelectRegistro, onClear }) {
           <View
             style={[
               componentStyles.emptyIconCircle,
-              { backgroundColor: '#F1F7F7', width: 64, height: 64, borderRadius: 32 },
+              { backgroundColor: '#F1F7F7' },
             ]}
           >
             <Feather name="clock" size={28} color={PALETTE.teal} />
@@ -142,6 +148,7 @@ export function HistoryTab({ historico, onSelectRegistro, onClear }) {
         const cor = item.vencedora?.cor || PALETTE.coral;
         const sigla =
           item.vencedora?.sigla || nome.slice(0, 2).toUpperCase();
+        const frutaRef = obterFrutaCatalogo(item.vencedora);
         const pct = ((item.vencedora?.confianca || 0) * 100).toFixed(0);
         const badgeTextoClaro = cor === PALETTE.teal;
 
@@ -152,7 +159,12 @@ export function HistoryTab({ historico, onSelectRegistro, onClear }) {
             onPress={() => onSelectRegistro(item)}
             activeOpacity={0.8}
           >
-            <HistoryThumbnail uri={item.imageUri} sigla={sigla} cor={cor} />
+            <HistoryThumbnail
+              uri={item.imageUri}
+              imagemReserva={frutaRef?.imagem}
+              sigla={sigla}
+              cor={cor}
+            />
 
             <View style={componentStyles.historyInfo}>
               <Text style={componentStyles.historyFruitName}>{nome}</Text>
